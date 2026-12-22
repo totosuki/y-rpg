@@ -17,7 +17,6 @@ public class BattleManager : MonoBehaviour
 
     private EnemySetting enemySetting;
 
-    private EntityStatus playerEntityStatus;
     private EntityStatus enemyEntityStatus;
 
     private BattleParticipantStatus playerBattleStatus;
@@ -33,25 +32,25 @@ public class BattleManager : MonoBehaviour
         // FlowChartから対戦相手のEnemyのGameObjectを取得する
         enemy = flowchart.GetGameObjectVariable("enemy");
 
-        playerEntityStatus = player.GetComponent<EntityStatus>();
         enemyEntityStatus = enemy.GetComponent<EntityStatus>();
 
         // Profileの名前を使い、戦闘ごとのHP状態を初期化する
         var profileContext = player.GetComponent<PlayerProfileContext>();
-        if (profileContext == null || profileContext.Profile == null || profileContext.Profile.Name == null)
+        if (profileContext == null || profileContext.Profile == null || profileContext.Profile.Name == null || profileContext.Profile.Level == null)
         {
             Debug.LogError("PlayerProfile is not initialized before battle starts.", player);
             return;
         }
 
-        playerStartingHp = BattleParticipantStatus.InitialHpForPlayerLevel(playerEntityStatus.lv);
+        int playerLevel = profileContext.Profile.Level.Value;
+        playerStartingHp = BattleParticipantStatus.InitialHpForPlayerLevel(playerLevel);
         enemyStartingHp = enemyEntityStatus.hp;
-        playerBattleStatus = BattleParticipantStatus.StartPlayerBattle(playerEntityStatus.lv);
+        playerBattleStatus = BattleParticipantStatus.StartPlayerBattle(playerLevel);
         enemyBattleStatus = BattleParticipantStatus.StartEnemyBattle(enemyStartingHp);
 
         string playerName = profileContext.Profile.Name.Value;
         flowchart.SetStringVariable("_player_name", playerName);
-        playerStatus.DisplayStatus(playerName, playerEntityStatus.lv, playerBattleStatus.Hp, playerStartingHp);
+        playerStatus.DisplayStatus(playerName, playerLevel, playerBattleStatus.Hp, playerStartingHp);
         enemyStatus.DisplayStatus(enemyEntityStatus._name, enemyEntityStatus.lv, enemyBattleStatus.Hp, enemyStartingHp);
 
         // バトルの設定をEnemyから適用する

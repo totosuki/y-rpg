@@ -15322,6 +15322,7 @@ MonoBehaviour:
   - {fileID: 600661049}
   - {fileID: 600661232}
   - {fileID: 600661234}
+  - {fileID: 700000001}
   - {fileID: 600661235}
   - {fileID: 600661047}
   - {fileID: 600661048}
@@ -19959,16 +19960,33 @@ MonoBehaviour:
     PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
   targetComponentText: XPBar
-  targetMethod: UpdateLv
-  targetMethodText: 'UpdateLv (Single): Void'
+  targetMethod: UpdateProgress
+  targetMethodText: 'UpdateProgress (Int32, Int32): Void'
   methodParameters:
   - objValue:
-      typeAssemblyname: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+      typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
         PublicKeyToken=b77a5c561934e089
-      typeFullname: System.Single
-      intValue: 0
+      typeFullname: System.Int32
+      intValue: 50
       boolValue: 0
-      floatValue: 50.5
+      floatValue: 0
+      stringValue: 
+      colorValue: {r: 0, g: 0, b: 0, a: 0}
+      gameObjectValue: {fileID: 0}
+      materialValue: {fileID: 0}
+      objectValue: {fileID: 0}
+      spriteValue: {fileID: 0}
+      textureValue: {fileID: 0}
+      vector2Value: {x: 0, y: 0}
+      vector3Value: {x: 0, y: 0, z: 0}
+    variableKey: 
+  - objValue:
+      typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      typeFullname: System.Int32
+      intValue: 5
+      boolValue: 0
+      floatValue: 0
       stringValue: 
       colorValue: {r: 0, g: 0, b: 0, a: 0}
       gameObjectValue: {fileID: 0}
@@ -20000,12 +20018,12 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: EntityStatus, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+  targetComponentAssemblyName: PlayerProfileContext, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
     PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: EntityStatus
-  targetMethod: SetLv
-  targetMethodText: 'SetLv (Int32): Void'
+  targetComponentText: PlayerProfileContext
+  targetMethod: ChangeLevel
+  targetMethodText: 'ChangeLevel (Int32): Void'
   methodParameters:
   - objValue:
       typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
@@ -20026,6 +20044,51 @@ MonoBehaviour:
     variableKey: 
   saveReturnValue: 0
   returnValueVariableKey: 
+  returnValueType: System.Void
+  showInherited: 0
+  callMode: 0
+--- !u!114 &700000001
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600660563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemId: 952
+  indentLevel: 0
+  description: 
+  targetObject: {fileID: 1139731380}
+  targetComponentAssemblyName: PlayerProfileContext, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+    PublicKeyToken=null
+  targetComponentFullname: UnityEngine.Component[]
+  targetComponentText: PlayerProfileContext
+  targetMethod: ChangeXp
+  targetMethodText: 'ChangeXp (Int32): Void'
+  methodParameters:
+  - objValue:
+      typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      typeFullname: System.Int32
+      intValue: 5
+      boolValue: 0
+      floatValue: 0
+      stringValue:
+      colorValue: {r: 0, g: 0, b: 0, a: 0}
+      gameObjectValue: {fileID: 0}
+      materialValue: {fileID: 0}
+      objectValue: {fileID: 0}
+      spriteValue: {fileID: 0}
+      textureValue: {fileID: 0}
+      vector2Value: {x: 0, y: 0}
+      vector3Value: {x: 0, y: 0, z: 0}
+    variableKey:
+  saveReturnValue: 0
+  returnValueVariableKey:
   returnValueType: System.Void
   showInherited: 0
   callMode: 0

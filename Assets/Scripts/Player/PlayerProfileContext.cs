@@ -18,10 +18,47 @@ public sealed class PlayerProfileContext : MonoBehaviour
 
         if (Profile == null)
         {
-            Profile = new PlayerProfile(name);
+            Profile = new PlayerProfile(name, new PlayerLevel(1), new PlayerXp(0));
             return;
         }
 
         Profile.ChangeName(name);
     }
+
+    public void ChangeLevel(int level)
+    {
+        if (Profile == null)
+        {
+            Debug.LogError("PlayerProfile must be initialized before changing the level.", this);
+            return;
+        }
+
+        try
+        {
+            Profile.ChangeLevel(new PlayerLevel(level));
+        }
+        catch (System.ArgumentOutOfRangeException exception)
+        {
+            Debug.LogError(exception.Message, this);
+        }
+    }
+
+    public void ChangeXp(int xp)
+    {
+        if (Profile == null)
+        {
+            Debug.LogError("PlayerProfile must be initialized before changing XP.", this);
+            return;
+        }
+
+        try
+        {
+            Profile.ChangeXp(new PlayerXp(xp));
+        }
+        catch (System.ArgumentOutOfRangeException exception)
+        {
+            Debug.LogError(exception.Message, this);
+        }
+    }
+
 }
