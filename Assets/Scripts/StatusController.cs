@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
@@ -8,13 +6,14 @@ public class StatusController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI hpText;
     [SerializeField] private TextMeshProUGUI nameText;
     
-    public void UpdateHp(int current, int max)
+    public void DisplayStatus(string name, int level, HitPoints hp, int startingHp)
     {
-        hpText.text = $"HP: {current}/{max}";
+        nameText.text = $"{name} Lv.{level}";
+        UpdateHp(hp, startingHp);
     }
 
-    public void UpdateName(string name, int lv)
+    public void UpdateHp(HitPoints hp, int startingHp)
     {
-        nameText.text = $"{name} Lv.{lv}";
+        hpText.text = $"HP: {hp.Value}/{startingHp}";
     }
 }
