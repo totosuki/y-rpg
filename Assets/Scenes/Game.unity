@@ -8356,7 +8356,6 @@ GameObject:
   - component: {fileID: 600660909}
   - component: {fileID: 600660911}
   - component: {fileID: 600660910}
-  - component: {fileID: 600660912}
   - component: {fileID: 600660915}
   - component: {fileID: 600660917}
   - component: {fileID: 600660916}
@@ -8607,7 +8606,6 @@ GameObject:
   - component: {fileID: 600661231}
   - component: {fileID: 600661232}
   - component: {fileID: 600661234}
-  - component: {fileID: 600661235}
   - component: {fileID: 600661241}
   - component: {fileID: 600661237}
   - component: {fileID: 600661240}
@@ -10165,7 +10163,6 @@ MonoBehaviour:
   eventHandler: {fileID: 0}
   commandList:
   - {fileID: 600660615}
-  - {fileID: 600660912}
   - {fileID: 600660609}
   - {fileID: 600660608}
   - {fileID: 600660607}
@@ -12798,51 +12795,6 @@ MonoBehaviour:
     booleanRef: {fileID: 0}
     booleanVal: 0
   targetGameObjectOLD: {fileID: 0}
---- !u!114 &600660912
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 322
-  indentLevel: 0
-  description: 
-  targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: EntityStatus, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
-  targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: EntityStatus
-  targetMethod: SetName
-  targetMethodText: 'SetName (String): Void'
-  methodParameters:
-  - objValue:
-      typeAssemblyname: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
-        PublicKeyToken=b77a5c561934e089
-      typeFullname: System.String
-      intValue: 0
-      boolValue: 0
-      floatValue: 0
-      stringValue: 
-      colorValue: {r: 0, g: 0, b: 0, a: 0}
-      gameObjectValue: {fileID: 0}
-      materialValue: {fileID: 0}
-      objectValue: {fileID: 0}
-      spriteValue: {fileID: 0}
-      textureValue: {fileID: 0}
-      vector2Value: {x: 0, y: 0}
-      vector3Value: {x: 0, y: 0, z: 0}
-    variableKey: player_name
-  saveReturnValue: 0
-  returnValueVariableKey: 
-  returnValueType: System.Void
-  showInherited: 0
-  callMode: 0
 --- !u!114 &600660915
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -15323,7 +15275,6 @@ MonoBehaviour:
   - {fileID: 600661232}
   - {fileID: 600661234}
   - {fileID: 700000001}
-  - {fileID: 600661235}
   - {fileID: 600661047}
   - {fileID: 600661048}
   - {fileID: 600661050}
@@ -20089,51 +20040,6 @@ MonoBehaviour:
     variableKey:
   saveReturnValue: 0
   returnValueVariableKey:
-  returnValueType: System.Void
-  showInherited: 0
-  callMode: 0
---- !u!114 &600661235
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600660563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 688e35811870d403f9e2b1ab2a699d98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemId: 640
-  indentLevel: 0
-  description: 
-  targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: EntityStatus, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
-  targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: EntityStatus
-  targetMethod: SetHp
-  targetMethodText: 'SetHp (Int32): Void'
-  methodParameters:
-  - objValue:
-      typeAssemblyname: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
-        PublicKeyToken=b77a5c561934e089
-      typeFullname: System.Int32
-      intValue: 300
-      boolValue: 0
-      floatValue: 0
-      stringValue: 
-      colorValue: {r: 0, g: 0, b: 0, a: 0}
-      gameObjectValue: {fileID: 0}
-      materialValue: {fileID: 0}
-      objectValue: {fileID: 0}
-      spriteValue: {fileID: 0}
-      textureValue: {fileID: 0}
-      vector2Value: {x: 0, y: 0}
-      vector3Value: {x: 0, y: 0, z: 0}
-    variableKey: 
-  saveReturnValue: 0
-  returnValueVariableKey: 
   returnValueType: System.Void
   showInherited: 0
   callMode: 0
@@ -41783,8 +41689,8 @@ PrefabInstance:
       propertyPath: animationCurve.m_Curve.Array.data[4].outWeight
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: _name
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
       value: "\u30EA\u30FC\u30D1\u30FC"
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
@@ -47924,7 +47830,6 @@ GameObject:
   - component: {fileID: 1139731382}
   - component: {fileID: 1139731381}
   - component: {fileID: 1139731384}
-  - component: {fileID: 1139731389}
   - component: {fileID: 1139731385}
   - component: {fileID: 1139731386}
   - component: {fileID: 988483970}
@@ -48095,21 +48000,6 @@ MonoBehaviour:
   portraitsFace: 0
   setSayDialog: {fileID: 0}
   description: 
---- !u!114 &1139731389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1139731380}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21ac91b487dcf435abf61503c8a3c6c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _name: '{$player_name}'
-  lv: 1
-  hp: 100
 --- !u!4 &1148266498 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2094827918355497746, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
@@ -58573,16 +58463,16 @@ PrefabInstance:
       propertyPath: animationCurve.m_Curve.Array.data[8].outWeight
       value: 0.33333334
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: hp
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: startingHp
       value: 540
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: lv
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: level
       value: 2023
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: _name
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
       value: ???
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
@@ -58864,16 +58754,16 @@ PrefabInstance:
       propertyPath: animationCurve.m_Curve.Array.data[4].outWeight
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: hp
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: startingHp
       value: 999
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: lv
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: level
       value: 999
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: _name
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
       value: ???
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
@@ -90349,16 +90239,16 @@ PrefabInstance:
       propertyPath: animationCurve.m_Curve.Array.data[1].outWeight
       value: 0.33333334
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: hp
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: startingHp
       value: 300
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: lv
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: level
       value: 70
       objectReference: {fileID: 0}
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: _name
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
       value: "\u30CC\u30B7"
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
@@ -90564,21 +90454,9 @@ MonoBehaviour:
     m_PostInfinity: 0
     m_RotationOrder: 4
   spriteSize: 1.5
---- !u!114 &1737927447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737927444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21ac91b487dcf435abf61503c8a3c6c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _name: "\u30CC\u30B7"
-  lv: 70
-  hp: 1000
+  enemyName: "\u30CC\u30B7"
+  level: 70
+  startingHp: 1000
 --- !u!1 &1752965111
 GameObject:
   m_ObjectHideFlags: 0
@@ -123693,8 +123571,8 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1278040514}
     m_Modifications:
-    - target: {fileID: 2916967100820902782, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
-      propertyPath: _name
+    - target: {fileID: 2154861415132937845, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}
+      propertyPath: enemyName
       value: "\u30B9\u30E9\u30A4\u30E0"
       objectReference: {fileID: 0}
     - target: {fileID: 4138947187964153690, guid: c6c2f5e6b5b2d43e0b0d6a5a0f4c91ac, type: 3}

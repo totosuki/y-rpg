@@ -24,7 +24,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 200}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 5241
+  controlID: 14007
 --- !u!114 &2
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 200}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 5242
+  controlID: 14008
 --- !u!114 &4
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -167,7 +167,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 5243
+  controlID: 14009
 --- !u!114 &5
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -226,9 +226,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: e6c10100
-      m_LastClickedID: 115174
-      m_ExpandedIDs: 54b1feff06befeff8cf4feff7801ffff5e15ffff4064ffffcaadffffcab5ffff668a01002e8e010002c2010058cc01009acc010020cd010048ce0100f8d10100
+      m_SelectedIDs: ba8f0200
+      m_LastClickedID: 167866
+      m_ExpandedIDs: b05dfaffbe6efaff54b1feff06befeff8cf4feff7801ffff5e15ffff4064ffffcaadffffcab5ffff668a01002e8e010002c2010058cc01009acc010020cd010048ce0100f8d10100248d0200
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -561,9 +561,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: 1.3845742, y: -12.261188, z: -0.6448022}
+    m_Target: {x: 1.552757, y: -12.600357, z: -0.6500627}
     speed: 2
-    m_Value: {x: 1.3845742, y: -12.261188, z: -0.6448022}
+    m_Value: {x: 1.552757, y: -12.600357, z: -0.6500627}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -614,9 +614,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 8.406848
+    m_Target: 8.932886
     speed: 2
-    m_Value: 8.406848
+    m_Value: 8.932886
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -739,22 +739,22 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Fungus/Thirdparty/TextMeshPro/Resources/Fonts & Materials
+    - Assets/Missions
     m_Globs: []
     m_OriginalText: 
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Fungus/Thirdparty/TextMeshPro/Resources/Fonts & Materials
+  - Assets/Missions
   m_LastFoldersGridSize: -1
   m_LastProjectPath: /Users/torisan8/y-rpg
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 300.00085}
-    m_SelectedIDs: e6db0000
-    m_LastClickedID: 56294
-    m_ExpandedIDs: 000000007cc4000082c40000aedc0000e0de00005ee4000000ca9a3bffffff7f
+    scrollPos: {x: 0, y: 0}
+    m_SelectedIDs: a84e0200
+    m_LastClickedID: 151208
+    m_ExpandedIDs: 000000007cc40000aedc0000e0de00005ee4000000ca9a3bffffff7f
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -807,8 +807,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: e6c10100
-    m_LastClickedInstanceID: 115174
+    m_SelectedInstanceIDs: ba8f0200
+    m_LastClickedInstanceID: 167866
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c62300008c6c00006e730000f6c3feffb4ae01000669feff5c3cfeffaa2f020072f1fcff
     m_RenameOverlay:
@@ -886,8 +886,8 @@ MonoBehaviour:
     y: 0
     width: 454
     height: 1030
-  m_MinSize: {x: 276, y: 71}
-  m_MaxSize: {x: 4001, y: 4021}
+  m_MinSize: {x: 275, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 14}
@@ -929,7 +929,7 @@ MonoBehaviour:
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectInstanceID: -1
-  m_LastVerticalScrollValue: 0
+  m_LastVerticalScrollValue: 428.3997
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:

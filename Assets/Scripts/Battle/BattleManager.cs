@@ -17,8 +17,6 @@ public class BattleManager : MonoBehaviour
 
     private EnemySetting enemySetting;
 
-    private EntityStatus enemyEntityStatus;
-
     private BattleParticipantStatus playerBattleStatus;
     private BattleParticipantStatus enemyBattleStatus;
     private int playerStartingHp;
@@ -32,7 +30,7 @@ public class BattleManager : MonoBehaviour
         // FlowChartから対戦相手のEnemyのGameObjectを取得する
         enemy = flowchart.GetGameObjectVariable("enemy");
 
-        enemyEntityStatus = enemy.GetComponent<EntityStatus>();
+        enemySetting = enemy.GetComponent<EnemySetting>();
 
         // Profileの名前を使い、戦闘ごとのHP状態を初期化する
         var profileContext = player.GetComponent<PlayerProfileContext>();
@@ -44,17 +42,16 @@ public class BattleManager : MonoBehaviour
 
         int playerLevel = profileContext.Profile.Level.Value;
         playerStartingHp = BattleParticipantStatus.InitialHpForPlayerLevel(playerLevel);
-        enemyStartingHp = enemyEntityStatus.hp;
+        enemyStartingHp = enemySetting.startingHp;
         playerBattleStatus = BattleParticipantStatus.StartPlayerBattle(playerLevel);
         enemyBattleStatus = BattleParticipantStatus.StartEnemyBattle(enemyStartingHp);
 
         string playerName = profileContext.Profile.Name.Value;
         flowchart.SetStringVariable("_player_name", playerName);
         playerStatus.DisplayStatus(playerName, playerLevel, playerBattleStatus.Hp, playerStartingHp);
-        enemyStatus.DisplayStatus(enemyEntityStatus._name, enemyEntityStatus.lv, enemyBattleStatus.Hp, enemyStartingHp);
+        enemyStatus.DisplayStatus(enemySetting.enemyName, enemySetting.level, enemyBattleStatus.Hp, enemyStartingHp);
 
         // バトルの設定をEnemyから適用する
-        enemySetting = enemy.GetComponent<EnemySetting>();
         SetBattleConfigByEnemySetting(enemySetting);
 
         // Enemyの見た目を設定する
