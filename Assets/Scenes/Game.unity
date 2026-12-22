@@ -398,6 +398,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e68e039c00e2496fafda68cfbe3cb74, type: 3}
+--- !u!114 &988483970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139731380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f84ca31b7a144fa9d82e91a11c43a70, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1001 &21083918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47888,6 +47900,7 @@ GameObject:
   - component: {fileID: 1139731389}
   - component: {fileID: 1139731385}
   - component: {fileID: 1139731386}
+  - component: {fileID: 988483970}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player

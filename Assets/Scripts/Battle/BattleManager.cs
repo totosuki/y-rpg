@@ -56,9 +56,17 @@ public class BattleManager : MonoBehaviour
         int playerMaxHp = playerEntityStatus.hp;
         int enemyMaxHp = enemyEntityStatus.hp;
         // Player
-        string player_name = flowchart.GetStringVariable("_player_name");
+        var profileContext = player.GetComponent<PlayerProfileContext>();
+        if (profileContext == null || profileContext.Profile == null || profileContext.Profile.Name == null)
+        {
+            Debug.LogError("PlayerProfile is not initialized before battle starts.", player);
+            return;
+        }
+
+        string playerName = profileContext.Profile.Name.Value;
+        flowchart.SetStringVariable("_player_name", playerName);
         playerStatus.UpdateHp(playerMaxHp, playerMaxHp);
-        playerStatus.UpdateName(player_name, playerEntityStatus.lv);
+        playerStatus.UpdateName(playerName, playerEntityStatus.lv);
         // Enemy
         enemyStatus.UpdateHp(enemyMaxHp, enemyMaxHp);
         enemyStatus.UpdateName(enemyEntityStatus._name, enemyEntityStatus.lv);
