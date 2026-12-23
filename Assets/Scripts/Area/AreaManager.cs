@@ -4,9 +4,9 @@ public class AreaManager : MonoBehaviour
 {
     public AreaInfo areaInfo;
 
-    public void ShowAreaInfo(string areaName, string subtitle)
+    public void ShowAreaInfo(Area area)
     {
-        areaInfo.SetInfo(areaName, subtitle);
+        areaInfo.SetInfo(area.Name, area.Subtitle);
         areaInfo.Show();
     }
 }

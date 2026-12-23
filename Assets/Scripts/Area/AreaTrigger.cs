@@ -1,10 +1,8 @@
 using UnityEngine;
 
-public class Area : MonoBehaviour
+public class AreaTrigger : MonoBehaviour
 {
-    // RememberListのキー・AreaInfoでの表示
-    public string areaName;
-    public string subtitle;
+    [SerializeField] private Area area;
 
     private AreaManager areaManager;
 
@@ -15,6 +13,6 @@ public class Area : MonoBehaviour
     
     public void ShowAreaInfo()
     {
-        areaManager.ShowAreaInfo(areaName, subtitle);
+        areaManager.ShowAreaInfo(area);
     }
 }

@@ -48,8 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 244f2127497754f4baaa43b017d6bd5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  areaName: AreaName
-  subtitle: Description
+  area:
+    name: AreaName
+    subtitle: Description
 --- !u!114 &1690936031038579364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,7 +69,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 301335084432767341}
-        m_TargetAssemblyTypeName: Area, Assembly-CSharp
+        m_TargetAssemblyTypeName: AreaTrigger, Assembly-CSharp
         m_MethodName: ShowAreaInfo
         m_Mode: 1
         m_Arguments:
