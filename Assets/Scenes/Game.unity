@@ -19768,10 +19768,10 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: PlayerProfileContext, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+  targetComponentAssemblyName: PlayerProfileService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
     PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: PlayerProfileContext
+  targetComponentText: PlayerProfileService
   targetMethod: ChangeLevel
   targetMethodText: 'ChangeLevel (Int32): Void'
   methodParameters:
@@ -19813,10 +19813,10 @@ MonoBehaviour:
   indentLevel: 0
   description: 
   targetObject: {fileID: 1139731380}
-  targetComponentAssemblyName: PlayerProfileContext, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+  targetComponentAssemblyName: PlayerProfileService, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
     PublicKeyToken=null
   targetComponentFullname: UnityEngine.Component[]
-  targetComponentText: PlayerProfileContext
+  targetComponentText: PlayerProfileService
   targetMethod: ChangeXp
   targetMethodText: 'ChangeXp (Int32): Void'
   methodParameters:

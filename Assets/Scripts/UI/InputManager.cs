@@ -57,11 +57,11 @@ public class InputManager : MonoBehaviour {
         }
 
         var playerObject = GameObject.FindGameObjectWithTag("Player");
-        var profileContext = playerObject != null
-            ? playerObject.GetComponent<PlayerProfileContext>()
+        var profileService = playerObject != null
+            ? playerObject.GetComponent<PlayerProfileService>()
             : null;
-        if (profileContext == null) {
-            Debug.LogError("The Player object must have a PlayerProfileContext component.", this);
+        if (profileService == null) {
+            Debug.LogError("The Player object must have a PlayerProfileService component.", this);
             return;
         }
 
@@ -75,7 +75,7 @@ public class InputManager : MonoBehaviour {
             return;
         }
 
-        profileContext.ChangeName(playerName);
+        profileService.ChangeName(playerName);
         flowchartVariable.Value = playerName.Value;
 
         // Inputを非表示

@@ -33,20 +33,20 @@ public class BattleManager : MonoBehaviour
         enemySetting = enemy.GetComponent<EnemySetting>();
 
         // Profileの名前を使い、戦闘ごとのHP状態を初期化する
-        var profileContext = player.GetComponent<PlayerProfileContext>();
-        if (profileContext == null || profileContext.Profile == null || profileContext.Profile.Name == null || profileContext.Profile.Level == null)
+        var profileService = player.GetComponent<PlayerProfileService>();
+        if (profileService == null || profileService.Profile == null || profileService.Profile.Name == null || profileService.Profile.Level == null)
         {
             Debug.LogError("PlayerProfile is not initialized before battle starts.", player);
             return;
         }
 
-        int playerLevel = profileContext.Profile.Level.Value;
+        int playerLevel = profileService.Profile.Level.Value;
         playerStartingHp = BattleParticipantStatus.InitialHpForPlayerLevel(playerLevel);
         enemyStartingHp = enemySetting.startingHp;
         playerBattleStatus = BattleParticipantStatus.StartPlayerBattle(playerLevel);
         enemyBattleStatus = BattleParticipantStatus.StartEnemyBattle(enemyStartingHp);
 
-        string playerName = profileContext.Profile.Name.Value;
+        string playerName = profileService.Profile.Name.Value;
         flowchart.SetStringVariable("_player_name", playerName);
         playerStatus.DisplayStatus(playerName, playerLevel, playerBattleStatus.Hp, playerStartingHp);
         enemyStatus.DisplayStatus(enemySetting.enemyName, enemySetting.level, enemyBattleStatus.Hp, enemyStartingHp);
