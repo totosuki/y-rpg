@@ -3429,7 +3429,7 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7442602614868599929, guid: d56ab723fdc0349c88a5fb5f66d664df, type: 3}
-      propertyPath: itemCollectionContext
+      propertyPath: itemCollectionService
       value: 
       objectReference: {fileID: 1894130926}
     m_RemovedComponents: []
@@ -46602,7 +46602,7 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7442602614868599929, guid: d56ab723fdc0349c88a5fb5f66d664df, type: 3}
-      propertyPath: itemCollectionContext
+      propertyPath: itemCollectionService
       value: 
       objectReference: {fileID: 1894130926}
     m_RemovedComponents: []
@@ -123304,7 +123304,7 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7442602614868599929, guid: d56ab723fdc0349c88a5fb5f66d664df, type: 3}
-      propertyPath: itemCollectionContext
+      propertyPath: itemCollectionService
       value: 
       objectReference: {fileID: 1894130926}
     m_RemovedComponents: []

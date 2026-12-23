@@ -5,7 +5,7 @@ using UnityEngine;
 /// </summary>
 public class WorldItem : MonoBehaviour
 {
-    [SerializeField] private ItemCollectionService itemCollectionContext;
+    [SerializeField] private ItemCollectionService itemCollectionService;
 
     [Header("アイテムのID")]
     [SerializeField] private int itemId;
@@ -21,13 +21,13 @@ public class WorldItem : MonoBehaviour
 
     private void Start()
     {
-        if (itemCollectionContext.HasCollected(itemId))
+        if (itemCollectionService.HasCollected(itemId))
             Disable();
     }
 
     public void CollectItem()
     {
-        itemCollectionContext.CollectItem(itemId);
+        itemCollectionService.CollectItem(itemId);
         Disable();
     }
 
