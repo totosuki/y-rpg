@@ -1,25 +1,12 @@
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using System.Collections;
 
 public class MissionManager : MonoBehaviour
 {
     public TextMeshProUGUI missionTitle;
     public TextMeshProUGUI missionDescription;
 
-
-    [System.Serializable]
-    private class Mission
-    {
-        public int turn;
-        public string title;
-        public string description;
-    }
-
-    [SerializeField]
-    [Header("ミッション一覧")]
-    private List<Mission> missions;
+    [SerializeField] private MissionDictionary missionDictionary;
     
     private GameManager gameManager;
     private CanvasGroup canvasGroup;
@@ -52,20 +39,12 @@ public class MissionManager : MonoBehaviour
 
     public void ShowMission(int turn)
     {
-        bool isChange = false;
-
-        foreach (Mission mission in missions)
+        if (missionDictionary != null && missionDictionary.TryGetMission(turn, out Mission mission))
         {
-            if (mission.turn == turn)
-            {
-                missionTitle.text = mission.title;
-                missionDescription.text = mission.description;
-                isChange = true;
-                break;
-            }
+            missionTitle.text = mission.Title;
+            missionDescription.text = mission.Description;
         }
-
-        if (!isChange)
+        else
         {
             missionTitle.text = "";
             missionDescription.text = "";

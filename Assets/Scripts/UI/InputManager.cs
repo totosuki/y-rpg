@@ -45,14 +45,41 @@ public class InputManager : MonoBehaviour {
     }
 
     public void EndInput() {
+        if (flowchart == null || string.IsNullOrWhiteSpace(variableKey)) {
+            Debug.LogError("InputManager needs a Flowchart and a target string variable.", this);
+            return;
+        }
+
+        var flowchartVariable = flowchart.GetVariable<StringVariable>(variableKey);
+        if (flowchartVariable == null) {
+            Debug.LogError($"Flowchart string variable '{variableKey}' was not found.", this);
+            return;
+        }
+
+        var playerObject = GameObject.FindGameObjectWithTag("Player");
+        var profileService = playerObject != null
+            ? playerObject.GetComponent<PlayerProfileService>()
+            : null;
+        if (profileService == null) {
+            Debug.LogError("The Player object must have a PlayerProfileService component.", this);
+            return;
+        }
+
+        PlayerName playerName;
+        try {
+            playerName = new PlayerName(_inputField.text);
+        }
+        catch (ArgumentException exception) {
+            Debug.LogWarning($"Could not accept player name: {exception.Message}", this);
+            _inputField.ActivateInputField();
+            return;
+        }
+
+        profileService.ChangeName(playerName);
+        flowchartVariable.Value = playerName.Value;
+
         // Inputを非表示
         input.SetActive(false);
-        
-        if (variableKey != null) {
-            string value = _inputField.text;
-            flowchart.SetStringVariable(variableKey, value);
-        }
-        
         isInputFinished = true;
     }
 

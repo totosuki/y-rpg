@@ -13,7 +13,7 @@ public class EnemyController : MonoBehaviour {
 
     private Flowchart flowchart;
 
-    private EntityStatus enemyEntityStatus;
+    private EnemySetting enemySetting;
 
     private bool chaseFlag = true;
     private bool collided = false;
@@ -26,7 +26,7 @@ public class EnemyController : MonoBehaviour {
         flowchart = flowchartObject.GetComponent<Flowchart>();
 
         animController = GetComponent<NPCAnimController>();
-        enemyEntityStatus = GetComponent<EntityStatus>();
+        enemySetting = GetComponent<EnemySetting>();
     }
 
     void Update() {
@@ -135,7 +135,7 @@ public class EnemyController : MonoBehaviour {
     {
         // FungusのVariablesに自身をenemyとして登録
         flowchart.SetGameObjectVariable("enemy", gameObject);
-        flowchart.SetStringVariable("enemy_name", enemyEntityStatus._name);
-        flowchart.SetIntegerVariable("enemy_lv", enemyEntityStatus.lv);
+        flowchart.SetStringVariable("enemy_name", enemySetting.enemyName);
+        flowchart.SetIntegerVariable("enemy_lv", enemySetting.level);
     }
 }

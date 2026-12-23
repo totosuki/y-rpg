@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// SliderManager must be attached to the same GameObject as its Slider.
+[RequireComponent(typeof(Slider))]
 public class SliderManager : MonoBehaviour {
     private Slider slider;
 
-    void Start() {
+    // Cache this before other components' Start methods can configure the slider.
+    void Awake() {
         slider = GetComponent<Slider>();
     }
 

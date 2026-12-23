@@ -4,20 +4,6 @@ using UnityEngine.UI;
 
 public class BattleManager : MonoBehaviour
 {
-    // 外に出してPlayerとEnemyに持たせてもいいかも
-    private class Entity
-    {
-        public string side;
-        public int hp;
-
-        public Entity(string side, int hp)
-        {
-            // playerサイドかenemyサイドか
-            this.side = side;
-            this.hp = hp;
-        }
-    }
-
     [SerializeField] private GameObject player;
     private GameObject enemy;
 
@@ -31,11 +17,10 @@ public class BattleManager : MonoBehaviour
 
     private EnemySetting enemySetting;
 
-    private EntityStatus playerEntityStatus;
-    private EntityStatus enemyEntityStatus;
-
-    private Entity playerEntity;
-    private Entity enemyEntity;
+    private BattleParticipantStatus playerBattleStatus;
+    private BattleParticipantStatus enemyBattleStatus;
+    private int playerStartingHp;
+    private int enemyStartingHp;
     
     // 子オブジェクトからの参照用としても使う
     public Flowchart flowchart;
@@ -45,26 +30,28 @@ public class BattleManager : MonoBehaviour
         // FlowChartから対戦相手のEnemyのGameObjectを取得する
         enemy = flowchart.GetGameObjectVariable("enemy");
 
-        playerEntityStatus = player.GetComponent<EntityStatus>();
-        enemyEntityStatus = enemy.GetComponent<EntityStatus>();
+        enemySetting = enemy.GetComponent<EnemySetting>();
 
-        // Entityを初期化
-        playerEntity = new Entity("player", playerEntityStatus.hp);
-        enemyEntity = new Entity("enemy", enemyEntityStatus.hp);
+        // Profileの名前を使い、戦闘ごとのHP状態を初期化する
+        var profileService = player.GetComponent<PlayerProfileService>();
+        if (profileService == null || profileService.Profile == null || profileService.Profile.Name == null || profileService.Profile.Level == null)
+        {
+            Debug.LogError("PlayerProfile is not initialized before battle starts.", player);
+            return;
+        }
 
-        // 表示の更新
-        int playerMaxHp = playerEntityStatus.hp;
-        int enemyMaxHp = enemyEntityStatus.hp;
-        // Player
-        string player_name = flowchart.GetStringVariable("_player_name");
-        playerStatus.UpdateHp(playerMaxHp, playerMaxHp);
-        playerStatus.UpdateName(player_name, playerEntityStatus.lv);
-        // Enemy
-        enemyStatus.UpdateHp(enemyMaxHp, enemyMaxHp);
-        enemyStatus.UpdateName(enemyEntityStatus._name, enemyEntityStatus.lv);
+        int playerLevel = profileService.Profile.Level.Value;
+        playerStartingHp = BattleParticipantStatus.InitialHpForPlayerLevel(playerLevel);
+        enemyStartingHp = enemySetting.startingHp;
+        playerBattleStatus = BattleParticipantStatus.StartPlayerBattle(playerLevel);
+        enemyBattleStatus = BattleParticipantStatus.StartEnemyBattle(enemyStartingHp);
+
+        string playerName = profileService.Profile.Name.Value;
+        flowchart.SetStringVariable("_player_name", playerName);
+        playerStatus.DisplayStatus(playerName, playerLevel, playerBattleStatus.Hp, playerStartingHp);
+        enemyStatus.DisplayStatus(enemySetting.enemyName, enemySetting.level, enemyBattleStatus.Hp, enemyStartingHp);
 
         // バトルの設定をEnemyから適用する
-        enemySetting = enemy.GetComponent<EnemySetting>();
         SetBattleConfigByEnemySetting(enemySetting);
 
         // Enemyの見た目を設定する
@@ -98,17 +85,7 @@ public class BattleManager : MonoBehaviour
         flowchart.SetIntegerVariable("damage", (int)damage);
         flowchart.SetBooleanVariable("is_critical", isCritical);
 
-        // この攻撃で相手を倒せるかどうか
-        if (enemyEntity.hp - damage <= 0)
-        {
-            // HPを0にする（倒した判定）
-            applyDamage(enemyEntity, (int)enemyEntity.hp);
-            BattleEndFlag(true);
-        }
-        else
-        {
-            applyDamage(enemyEntity, (int)damage);
-        }
+        ApplyDamage(enemyBattleStatus, damage, enemyStatus, enemyStartingHp);
     }
 
     public void EnemyAttack()
@@ -117,17 +94,7 @@ public class BattleManager : MonoBehaviour
         int damage = CalculateDamage(3, false);
         flowchart.SetIntegerVariable("damage", (int)damage);
 
-        // この攻撃で相手を倒せるかどうか
-        if (playerEntity.hp - damage <= 0)
-        {
-            // HPを0にする（倒した判定）
-            applyDamage(playerEntity, (int)playerEntity.hp);
-            BattleEndFlag(true);
-        }
-        else
-        {
-            applyDamage(playerEntity, (int)damage);
-        }
+        ApplyDamage(playerBattleStatus, damage, playerStatus, playerStartingHp);
     }
 
     int CalculateDamage(float atk, bool isCritical)
@@ -146,20 +113,13 @@ public class BattleManager : MonoBehaviour
         return (int)Mathf.Floor(damage);
     }
 
-    void applyDamage(Entity target, int damage)
+    private void ApplyDamage(BattleParticipantStatus target, int damage, StatusController statusController, int startingHp)
     {
-        // 対象にダメージを適用する
-        target.hp -= damage;
+        bool isDefeated = target.TakeDamage(damage);
+        statusController.UpdateHp(target.Hp, startingHp);
 
-        // 表示を更新
-        if (target.side == "player")
-        {
-            playerStatus.UpdateHp(target.hp, playerEntityStatus.hp);
-        }
-        else if (target.side == "enemy")
-        {
-            enemyStatus.UpdateHp(target.hp, enemyEntityStatus.hp);
-        }
+        if (isDefeated)
+            BattleEndFlag(true);
     }
 
     private void SetBattleConfigByEnemySetting(EnemySetting enemySetting)

@@ -14,28 +14,28 @@ public class ItemWindowManager : MonoBehaviour
 
     [Header("アイコンにいるアイテムの画像")]
     public Image iconImage;
-    private ItemManager itemManager;
+    private ItemCollectionService itemCollection;
 
     private void UpdateItemImage()
     {
-        for (int i = 0; i < itemManager.numberOfItems; i++) 
+        for (int i = 0; i < itemCollection.ItemCount; i++)
         {
-            Item item = itemManager.GetItem(i);
+            Item item = itemCollection.GetItem(i);
             if (item == null) continue;
-            if (itemManager.collectItemList[i] == false) continue;
+            if (!itemCollection.HasCollected(i)) continue;
             Image itemImage = GameObject.Find("ItemImage" + (i+1)).GetComponent<Image>();
-            itemImage.sprite = item.GetComponent<SpriteRenderer>().sprite;
+            itemImage.sprite = item.Image;
             itemImage.color = new Color(1, 1, 1, 1);
         }
     }
 
     private void UpdateIcon(int id)
     {
-        Item item = itemManager.GetItem(id);
+        Item item = itemCollection.GetItem(id);
         if (item == null) return;
-        iconText.text = item.itemName;
-        iconDescription.text = item.description;
-        iconImage.sprite = item.GetComponent<SpriteRenderer>().sprite;
+        iconText.text = item.Name;
+        iconDescription.text = item.Description;
+        iconImage.sprite = item.Image;
         iconImage.color = new Color(1, 1, 1, 1);
     }
 
@@ -46,7 +46,7 @@ public class ItemWindowManager : MonoBehaviour
             itemPanel.SetActive(true);
             UpdateItemImage(); // アイテムウィンドウが開いたときにアイテムの画像を更新
         }
-        else 
+        else
         {
             itemPanel.SetActive(false);
         }
@@ -54,13 +54,13 @@ public class ItemWindowManager : MonoBehaviour
 
     public void OnClickItemImage(int id)
     {
-        if (id >= itemManager.numberOfItems) return;
-        if (itemManager.collectItemList[id] == false) return;
+        if (id < 0 || id >= itemCollection.ItemCount) return;
+        if (!itemCollection.HasCollected(id)) return;
         UpdateIcon(id);
     }
 
-    private void Start() 
+    private void Start()
     {
-        itemManager = GameObject.Find("Items").GetComponent<ItemManager>();
+        itemCollection = GameObject.Find("Items").GetComponent<ItemCollectionService>();
     }
 }
